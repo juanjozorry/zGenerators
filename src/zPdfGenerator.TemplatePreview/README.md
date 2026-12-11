@@ -29,7 +29,7 @@ The tool is distributed as a **NuGet .NET Tool**.
 
 - .NET 10 SDK to install the tool with `dotnet tool install`
 
-Set `ZPDFGENERATOR_LICENSE_PATH` to the path of your iText license file to initialize commercial licensing at startup.
+Set `ITEXT_LICENSE_PATH` to the path of your iText license file to initialize commercial licensing at startup.
 
 ### Install globally
 

@@ -6,9 +6,10 @@ The **zGenerators Suite** is a set of lightweight, extensible C# libraries desig
 This repository contains two core components:
 
 - **zExcelGenerator** — A fluent API for generating Excel reports using ClosedXML.
-- **zPdfGenerator** — A set of tools for generating PDFs from templates:
+- **zPdfGenerator** — A set of tools for generating and combining PDFs.
   - **FormPdfGenerator** — Fill PDF AcroForm templates.
   - **FluidHtmlPdfGenerator** — Render HTML templates (Liquid/Fluid) and transform them into PDF.
+  - **PdfMergeGenerator** — Combine existing PDF documents in a single file.
 - **zPdfGenerator.Charts** — An extension for zPdfGenerator that adds chart placeholders for PDF generation from HTML using OxyPlot (SVG) + iText.
 - **zPdfGenerator.TemplatePreview** — A tool to preview Fluid HTML templates in real-time.
   
@@ -48,7 +49,7 @@ Supports:
 ![NuGet](https://img.shields.io/nuget/v/zPdfGenerator?color=blue)
 ![NuGet (pre)](https://img.shields.io/nuget/vpre/zPdfGenerator?label=nuget-pre&color=orange)
 
-A modular system for generating PDFs in two different ways:
+A modular system for generating PDFs from templates and combining existing documents.
 
 ---
 
@@ -81,6 +82,14 @@ Generate PDFs from **HTML templates** using the Fluid (Liquid-based) template en
 
 ▶ **Documentation:**  
 [See FluidHtmlPdfGenerator section in zPdfGenerator README](./src/zPdfGenerator/README.md)
+
+---
+
+#### **PdfMergeGenerator**
+
+Combine existing PDFs into one document, preserving page order.
+
+[See the PdfMergeGenerator documentation and example](./src/zPdfGenerator/README.md#pdfmergegenerator).
 
 ---
 

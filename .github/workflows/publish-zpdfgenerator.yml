@@ -110,7 +110,7 @@ jobs:
             -p:AssemblyVersion=${{ steps.ver.outputs.base_version }} \
             -p:FileVersion=${{ steps.ver.outputs.base_version }}
 
-      - name: Pack tools (force PackageReference)
+      - name: Pack TemplatePreview
         run: |
           dotnet pack $PROJECT_PATH \
             -c Release \
@@ -119,8 +119,6 @@ jobs:
             -p:Version=${{ steps.ver.outputs.version }} \
             -p:AssemblyVersion=${{ steps.ver.outputs.base_version }} \
             -p:FileVersion=${{ steps.ver.outputs.base_version }} \
-            -p:UseProjectRefs=false \
-            -p:ZPdfGeneratorVersion=${{ steps.ver.outputs.version }} \
             -o ./artifacts/tools
 
       - name: Log in to NuGet.org with OIDC

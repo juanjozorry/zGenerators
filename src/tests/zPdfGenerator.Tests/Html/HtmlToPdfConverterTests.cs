@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 using zPdfGenerator.Html;
+using zPdfGenerator.Tests.PostProcessors;
 
 namespace zPdfGenerator.Tests.Html
 {
@@ -41,19 +42,31 @@ namespace zPdfGenerator.Tests.Html
                 converter.ConvertHtmlToPDF(html, Path.GetTempPath(), cts.Token));
         }
 
-        [Fact]
-        public void ConvertHtmlToPDF_AllowsPolicy_WhenRestrictionsPresent()
+        [Theory]
+        [InlineData("file", false)]
+        [InlineData("https", true)]
+        public void ConvertHtmlToPDF_AppliesResourcePolicyToExternalStylesheet(string allowedScheme, bool containsStyledText)
         {
-            var converter = new HtmlToPdfConverter();
-            var html = "<html><body><p>Hello</p></body></html>";
+            var stylesheetPath = Path.Combine(Path.GetTempPath(), $"zpdf-{Guid.NewGuid():N}.css");
+            try
+            {
+                File.WriteAllText(stylesheetPath, ".hidden { display: none; }");
+                var stylesheetUri = new Uri(stylesheetPath).AbsoluteUri;
+                var html = $"<html><head><link rel='stylesheet' href='{stylesheetUri}'></head>" +
+                           "<body><p>Visible paragraph</p><p class='hidden'>Styled paragraph</p></body></html>";
+                var policy = new HtmlResourceAccessPolicy().AllowSchemes(allowedScheme);
+                var converter = new HtmlToPdfConverter();
 
-            var policy = new HtmlResourceAccessPolicy()
-                .AllowSchemes("file");
+                var bytes = converter.ConvertHtmlToPDF(html, Path.GetTempPath(), policy, CancellationToken.None);
+                var text = TestHelpers.ExtractPageText(bytes);
 
-            var bytes = converter.ConvertHtmlToPDF(html, Path.GetTempPath(), policy, CancellationToken.None);
-
-            Assert.NotNull(bytes);
-            Assert.NotEmpty(bytes);
+                Assert.Contains("Visible paragraph", text);
+                Assert.Equal(containsStyledText, text.Contains("Styled paragraph", StringComparison.Ordinal));
+            }
+            finally
+            {
+                File.Delete(stylesheetPath);
+            }
         }
     }
 }
