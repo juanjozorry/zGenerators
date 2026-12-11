@@ -12,6 +12,10 @@ namespace zPdfGenerator.Samples
     {
         public static async Task Main(string[] args)
         {
+            var licensePath = Environment.GetEnvironmentVariable("ITEXT_LICENSE_PATH");
+            if (!string.IsNullOrWhiteSpace(licensePath))
+                PdfLicense.Initialize(licensePath);
+
             var builder = Host.CreateApplicationBuilder(args);
 
             builder.Logging.ClearProviders();

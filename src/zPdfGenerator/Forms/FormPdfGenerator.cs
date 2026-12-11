@@ -22,10 +22,8 @@ namespace zPdfGenerator.Forms
         /// Generates a PDF document by populating a template with data and placeholders configured via the specified
         /// builder.
         /// </summary>
-        /// <remarks>The method uses the template path and data provided in the builder to generate a PDF
-        /// form. If a valid license file is specified and found, it is used; otherwise, the PDF is generated in AGPL
-        /// mode. The current thread's culture is temporarily set to the builder's culture during generation. The
-        /// operation can be cancelled via the provided cancellation token.</remarks>
+        /// <remarks>The current thread's culture is temporarily set to the builder's culture during generation.
+        /// The operation can be cancelled via the provided cancellation token.</remarks>
         /// <typeparam name="T">The type of the data item to be used for populating the PDF form.</typeparam>
         /// <param name="configure">An action that configures the <see cref="FormPdfGeneratorBuilder{T}"/> with template path, data item,
         /// placeholders, and other options required for PDF generation. Cannot be null.</param>
@@ -57,10 +55,8 @@ namespace zPdfGenerator.Forms
         /// Generates a PDF document by populating a template with data and placeholders configured via the specified
         /// builder.
         /// </summary>
-        /// <remarks>The method uses the template path and data provided in the builder to generate a PDF
-        /// form. If a valid license file is specified and found, it is used; otherwise, the PDF is generated in AGPL
-        /// mode. The current thread's culture is temporarily set to the builder's culture during generation. The
-        /// operation can be cancelled via the provided cancellation token.</remarks>
+        /// <remarks>The current thread's culture is temporarily set to the builder's culture during generation.
+        /// The operation can be cancelled via the provided cancellation token.</remarks>
         /// <typeparam name="T">The type of the data item to be used for populating the PDF form.</typeparam>
         /// <param name="configure">An action that configures the <see cref="FormPdfGeneratorBuilder{T}"/> with template path, data item,
         /// placeholders, and other options required for PDF generation. Cannot be null.</param>
@@ -91,11 +87,6 @@ namespace zPdfGenerator.Forms
                 throw new InvalidOperationException("PlaceHolders must be set up in FormPdfGeneratorBuilder.");
 
             _logger.LogInformation("Starting PDF form generation using template {TemplatePath}.", builder.TemplatePath);
-
-            if (!PdfHelpers.LoadLicenseFile(builder.LicensePath))
-            {
-                _logger.LogWarning("No license file found or wrong path. Using itext AGPL mode.");
-            }
 
             cancellationToken.ThrowIfCancellationRequested();
 

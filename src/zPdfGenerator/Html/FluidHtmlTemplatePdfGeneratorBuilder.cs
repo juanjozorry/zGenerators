@@ -21,11 +21,6 @@ namespace zPdfGenerator.Html
         public T? DataItem { get; private set; }
 
         /// <summary>
-        /// Gets the file system path to the license file used by the application.
-        /// </summary>
-        public string LicensePath { get; private set; } = string.Empty;
-
-        /// <summary>
         /// Gets the file system path to the template used for rendering or processing operations.
         /// </summary>
         public string TemplatePath { get; private set; } = string.Empty;
@@ -60,22 +55,6 @@ namespace zPdfGenerator.Html
         public FluidHtmlPdfGeneratorBuilder<T> SetData(T data)
         {
             DataItem = data;
-            return this;
-        }
-
-        /// <summary>
-        /// Specifies the path to the license file to be used for PDF generation.
-        /// </summary>
-        /// <param name="licensePath">The full file system path to the license file. Cannot be null, empty, or consist only of white-space
-        /// characters.</param>
-        /// <returns>The current <see cref="FluidHtmlPdfGeneratorBuilder{T}"/> instance with the license file path configured.</returns>
-        /// <exception cref="ArgumentException">Thrown if <paramref name="licensePath"/> is null, empty, or consists only of white-space characters.</exception>
-        public FluidHtmlPdfGeneratorBuilder<T> UseLicenseFile(string licensePath)
-        {
-            if (string.IsNullOrWhiteSpace(licensePath)) throw new ArgumentException("License path cannot be null or empty.", nameof(licensePath));
-
-            LicensePath = licensePath;
-
             return this;
         }
 
