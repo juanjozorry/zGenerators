@@ -27,7 +27,9 @@ The tool is distributed as a **NuGet .NET Tool**.
 
 ### Prerequisites
 
-- .NET 8 SDK or Runtime installed
+- .NET 10 SDK to install the tool with `dotnet tool install`
+
+Set `ZPDFGENERATOR_LICENSE_PATH` to the path of your iText license file to initialize commercial licensing at startup.
 
 ### Install globally
 

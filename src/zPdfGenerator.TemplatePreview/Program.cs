@@ -6,12 +6,17 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Text.Json.Nodes;
+using zPdfGenerator;
 using zPdfGenerator.Html;
 
 public class Program
 {
     public static async Task<int> Main(string[] args)
     {
+        var licensePath = Environment.GetEnvironmentVariable("ITEXT_LICENSE_PATH");
+        if (!string.IsNullOrWhiteSpace(licensePath))
+            PdfLicense.Initialize(licensePath);
+
         var services = new ServiceCollection();
 
         services.AddLogging(logging =>
@@ -272,7 +277,7 @@ internal sealed class PreviewService : IPreviewService
 
         var model = LoadModelFromJson(jsonPath);
 
-        var pdf = _pdfGenerator.GeneratePdf(templatePath, null, model, CultureInfo.InvariantCulture, CancellationToken.None);
+        var pdf = _pdfGenerator.GeneratePdf(templatePath, model, CultureInfo.InvariantCulture, CancellationToken.None);
         Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
         File.WriteAllBytes(outputPath, pdf);
     }

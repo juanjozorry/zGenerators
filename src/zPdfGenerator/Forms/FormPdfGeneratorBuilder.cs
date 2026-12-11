@@ -25,11 +25,6 @@ namespace zPdfGenerator.Forms
         public string TemplatePath { get; private set; } = string.Empty;
 
         /// <summary>
-        /// Gets the file system path to the license file used by the application.
-        /// </summary>
-        public string LicensePath { get; private set; } = string.Empty;
-
-        /// <summary>
         /// Gets the culture information used for formatting and parsing operations.
         /// </summary>
         /// <remarks>This property determines how culture-sensitive data, such as dates and numbers, are
@@ -94,22 +89,6 @@ namespace zPdfGenerator.Forms
                 throw new ArgumentException("Template path cannot be null or empty.", nameof(fullTemplatePath));
 
             TemplatePath = fullTemplatePath;
-            return this;
-        }
-
-        /// <summary>
-        /// Specifies the path to the license file to be used for PDF generation.
-        /// </summary>
-        /// <param name="licensePath">The full file system path to the license file. Cannot be null, empty, or consist only of white-space
-        /// characters.</param>
-        /// <returns>The current <see cref="FormPdfGeneratorBuilder{T}"/> instance with the license file path configured.</returns>
-        /// <exception cref="ArgumentException">Thrown if <paramref name="licensePath"/> is null, empty, or consists only of white-space characters.</exception>
-        public FormPdfGeneratorBuilder<T> UseLicenseFile(string licensePath)
-        {
-            if (string.IsNullOrWhiteSpace(licensePath)) throw new ArgumentException("License path cannot be null or empty.", nameof(licensePath));
-
-            LicensePath = licensePath;
-
             return this;
         }
 

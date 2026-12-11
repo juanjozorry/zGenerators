@@ -100,7 +100,6 @@ namespace zPdfGenerator.Tests.Generators
             Assert.Throws<ArgumentOutOfRangeException>(() =>
                 generator.GeneratePdf(
                     templatePath,
-                    licensePath: null,
                     model: new Dictionary<string, object?> { ["Name"] = "Alice" },
                     culture: CultureInfo.InvariantCulture,
                     options: options,

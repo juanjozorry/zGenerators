@@ -46,6 +46,18 @@ dotnet add package zPdfGenerator
 zPdfGenerator depends on iText packages, which are dual-licensed (AGPL/commercial).
 Ensure your usage complies with iText's license terms.
 
+For commercial use, initialize the license at application startup before calling any iText API. The form and HTML generators share this license.
+
+```csharp
+using zPdfGenerator;
+
+PdfLicense.Initialize("/path/to/itextkey.json");
+```
+
+Move existing calls to `UseLicenseFile` and any `licensePath` arguments passed to `GeneratePdf` to this startup call. A configured file that cannot be loaded raises an error at startup. For AGPL use, omit the initialization call.
+
+The PDF sample app and TemplatePreview read the optional `ZPDFGENERATOR_LICENSE_PATH` environment variable at startup.
+
 ### Required for FormPdfGenerator
 
 ```bash
