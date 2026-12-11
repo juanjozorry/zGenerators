@@ -1,4 +1,4 @@
-using iText.StyledXmlParser.Resolver.Resource;
+using iText.IO.Resolver.Resource;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -79,7 +79,10 @@ namespace zPdfGenerator.Html
         }
     }
 
-    internal sealed class FilteringResourceRetriever : IResourceRetriever
+    // pdfHTML 6.3.4 requires the legacy interface in ConverterProperties.SetResourceRetriever.
+#pragma warning disable CS0618
+    internal sealed class FilteringResourceRetriever : iText.StyledXmlParser.Resolver.Resource.IResourceRetriever
+#pragma warning restore CS0618
     {
         private readonly HtmlResourceAccessPolicy _policy;
         private readonly DefaultResourceRetriever _inner = new();
