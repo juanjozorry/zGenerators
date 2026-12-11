@@ -5,6 +5,10 @@ on:
     tags:
       - 'zExcelGenerator-v*'
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -52,9 +56,16 @@ jobs:
             /p:AssemblyVersion=${{ steps.version.outputs.base_version }} \
             /p:FileVersion=${{ steps.version.outputs.base_version }}
 
+      - name: Log in to NuGet.org with OIDC
+        id: nuget-login
+        uses: NuGet/login@v1.2.0
+        with:
+          user: zorry
+
       - name: Push to NuGet
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
           dotnet nuget push "artifacts/*.nupkg" \
-            --api-key "${{ secrets.NUGET_API_KEY }}" \
             --source "$NUGET_SOURCE" \
             --skip-duplicate

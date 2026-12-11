@@ -5,6 +5,10 @@ on:
     tags:
       - 'zPdfGenerator-v*'
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   publish-core:
     runs-on: ubuntu-latest
@@ -54,10 +58,17 @@ jobs:
             -p:FileVersion=${{ steps.version.outputs.base_version }} \
             -o ./artifacts/core
 
+      - name: Log in to NuGet.org with OIDC
+        id: nuget-login
+        uses: NuGet/login@v1.2.0
+        with:
+          user: zorry
+
       - name: Push to NuGet
-        run: | 
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: |
           dotnet nuget push "./artifacts/core/*.nupkg" \
-            --api-key "${{ secrets.NUGET_API_KEY }}" \
             --source "$NUGET_SOURCE" \
             --skip-duplicate
 
@@ -112,10 +123,17 @@ jobs:
             -p:ZPdfGeneratorVersion=${{ steps.ver.outputs.version }} \
             -o ./artifacts/tools
 
+      - name: Log in to NuGet.org with OIDC
+        id: nuget-login
+        uses: NuGet/login@v1.2.0
+        with:
+          user: zorry
+
       - name: Push tools to NuGet.org
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
           dotnet nuget push "./artifacts/tools/*.nupkg" \
-            --api-key "${{ secrets.NUGET_API_KEY }}" \
             --source "$NUGET_SOURCE" \
             --skip-duplicate
 
@@ -170,9 +188,16 @@ jobs:
             -p:ZPdfGeneratorVersion=${{ steps.ver.outputs.version }} \
             -o ./artifacts/charts
 
+      - name: Log in to NuGet.org with OIDC
+        id: nuget-login
+        uses: NuGet/login@v1.2.0
+        with:
+          user: zorry
+
       - name: Push charts to NuGet.org
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
           dotnet nuget push "./artifacts/charts/*.nupkg" \
-            --api-key "${{ secrets.NUGET_API_KEY }}" \
             --source "$NUGET_SOURCE" \
             --skip-duplicate
